@@ -794,5 +794,16 @@ fbq('track', 'PageView');
     <button onclick="document.getElementById('claim-banner').style.display='none'" style="background:none;border:none;color:rgba(255,255,255,0.3);font-size:1.2rem;cursor:pointer;padding:4px;">✕</button>
   </div>
   <script>setTimeout(function(){var b=document.getElementById('claim-banner');if(b)b.style.transform='translateY(0)';},5000);</script>
+<script>
+(function(){
+  try {
+    fetch('https://curious-lemming-262.convex.site/api/analytics/pageview', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ slug: 'krisxmoon', page: window.location.pathname })
+    }).catch(function(){});
+  } catch(e) {}
+})();
+</script>
 </body>
 </html>
